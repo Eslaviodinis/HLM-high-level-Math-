@@ -13,7 +13,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
 
-# Sources do Jogo
+# Sources da lib
 file(GLOB_RECURSE SOURCE_SRC src/*.cpp)
 
 # Executável
