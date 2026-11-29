@@ -3,6 +3,11 @@
 
 #define epsilon 1e-9
 
+#define RAD(x) ((x) * (M_PI / 180.0f))    // convert degrees to rads
+#define DEGREE(x) ((M_PI) / (x * 180.0f)) // convert rads to degrees
+
+#define M_PI 3.14159265358979323846 // PI const
+
 namespace math
 {
     template <typename T>
@@ -108,11 +113,19 @@ namespace math
 
         static [[nodiscard]] T comp(const vec2 &a, const vec2 &b)
         {
-            return dot_prod(a,b) / b.module();
+            return dot_prod(a, b) / b.module();
         }
         static [[nodiscard]] vec2 proj(const vec2 &a, const vec2 &b)
         {
-            return b * (dot_prod(a,b) / dot_prod(b,b))
+            return b * (dot_prod(a, b) / dot_prod(b, b))
+        }
+        static [[nodiscard]] normalize(const vec2 &v)
+        {
+            T mag = module();
+            if (mag == 0.0f)
+                return vec2(0, 0, 0);
+
+            return vec2(v.x / mag, v.y / mag);
         }
     };
 }

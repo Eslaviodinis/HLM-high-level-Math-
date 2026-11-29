@@ -1,9 +1,6 @@
 #pragma once
 #include <cmath>
-
-#ifndef epsilon
-#define epsilon 1e-9
-#endif
+#include "vec2.hpp"
 
 namespace math
 {
@@ -15,6 +12,7 @@ namespace math
         T z;
         vec3(T x1, T y1, T z1, T x2, T y2, T z2) : x(x2 - x1), y(y2 - y1), z(z2 - z1) {}
         vec3(T a, T b, T c) : x(a), y(b), z(c) {}
+        vec3(vec2<T> ab, T c) : x(ab.x), y(ab.y), z(c) {}
         vec3(T n) : x(n), y(n), z(z) {}
         vec3()
         {
@@ -43,7 +41,7 @@ namespace math
         }
         [[nodiscard]] const T &operator[](unsigned int index) const noexcept
         {
-            unsigned int idx = index <= 2 ? 1 : 0;
+            unsigned int idx = index <= 2 ? index : 0;
             return *(&x + idx);
         }
         [[nodiscard]] vec3 &operator=(const vec3 &other) noexcept
@@ -56,6 +54,11 @@ namespace math
         }
 
         // programming helper
+
+        [[nodiscard]] vec2<T> xy() noexcept
+        {
+            return vec2(x, y);
+        }
         [[nodiscard]] vec3 operator+(const T &value) noexcept
         {
             return vec3(x + value, y + value, z + value);
@@ -134,6 +137,14 @@ namespace math
         static [[nodiscard]] vec3 proj(const vec3 &a, const vec3 &b)
         {
             return b * (dot_prod(a, b) / dot_prod(b, b))
+        }
+         static [[nodiscard]] normalize(const vec2 &v)
+        {
+            T mag = module();
+            if (mag == 0.0f)
+                return vec2(0, 0, 0);
+
+            return vec2(v.x / mag, v.y / mag);
         }
     };
 }
